@@ -1,0 +1,45 @@
+BUSLAB 485   /   FROM A DEVICE MANUAL TO A PROFILE
+Modbus RTU   /   buslab.device/1
+
+1. CHECK THE EXAMPLE
+
+Choose Import > Open .dvtpe or .bld.json templates. Open Examples/TH-485_Field.bld.json, check the device and click Import. Open Sensor03.bus, select ID 3, choose TH-485 Field and click Assign. The log contains ten pairs. The newest replies appear first. The temperature alternates between 24.5 and 24.6 degrees C. The imported profile is stored locally in Profiles.
+
+2. READ THE REGISTER MAP
+
+Use the manual for your exact device and firmware. Record the revision and page in source. Find baud rate, parity, stop bits and unit ID. Set these in the main window or project. For each point, check function, address, word count, signedness, units, scaling and any special sensor error codes. BusLab does not identify error sentinel values automatically. Start with one value you can verify independently.
+
+3. CHECK THE ADDRESS
+
+reg is the zero-based decimal address on the wire. Bytes 00 01 mean 1. Bytes 30 00 mean 12288. If the vendor calls the first holding register 40001, then 40002 means FC03, reg 1. Similarly, 30002 means FC04, reg 1 if the first input register is 30001. Do not subtract one from an offset already based at zero.
+
+4. EDIT A COPY OF THE EXAMPLE
+
+Save a new file with the .bld.json extension in UTF-8. In Notepad, choose All files. Use double quotes, decimal points and a comment field instead of JSON comments.
+
+{
+  "format": "buslab.device/1",
+  "model": "Example TH v1",
+  "source": "Training example, revision 1",
+  "address": 3,
+  "delayMs": 50,
+  "points": [
+    {"name":"Temperature","reg":1,"words":1,"read":3,"write":0,"type":"I16","scale":0.1,"unit":"°C"}
+  ]
+}
+
+5. FIELD REFERENCE
+
+model identifies the profile. Use a unique name. address is the example ID. delayMs is the simulated reply delay from 0 to 5000 ms. Use a positive scale. The active modes support single-word points. Other operations may be retained in JSON but skipped during execution.
+
+read 3 reads holding registers. read 4 reads input registers. Zero disables that direction. Leave write at 0 unless the manual confirms support. write 6 permits single-word writes to the simulated device. The Poll tool does not send these writes. A virtual FC06 write can be read back via FC03 at the same address if configured.
+
+U16 is unsigned. I16 is signed. For numeric types multiply the raw value by scale. BITS shows bits 15 through 0. VER displays the two bytes as version components. RAW leaves the word unscaled. Avoid duplicate function/address pairs.
+
+6. TEST BEFORE SHARING
+
+Check the import preview for skipped operations. Assign the model manually and compare at least one known value. For example, 00 F6 is 246, which becomes 24.6 at scale 0.1. Check negative values for signed points. Test the emulator with a second adapter on an isolated bus. Include the firmware version and the validation method with your profile. Do not share site projects or proprietary template libraries.
+
+7. OPTIONAL PROMPT FOR EXTRACTING A MAP FROM A PDF
+
+Use this device manual and the attached TH-485_Field.bld.json example. First list the page, point, function code, on-wire address, word count, signedness, formula and unit. Verify the address against a request frame. Flag uncertain fields. Generate a UTF-8 buslab.device/1 file only for confirmed one-word FC03 or FC04 operations. Disable writes, check for duplicates and give one worked example. Do not invent missing values.

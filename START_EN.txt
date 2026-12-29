@@ -1,0 +1,19 @@
+BUSLAB 485 FOR WINDOWS   /   0.4.3   /   ENGLISH
+
+Extract the full archive to a writable folder. Start BusLab.exe. The COM port starts closed.
+Windows 10/11 and .NET Framework 4.8 are required. The executable is unsigned.
+
+TRY IT OFFLINE
+Open log > Sensor03.bus. Select ID 3, choose TH-485 and click Assign.
+Expect 10 requests, 10 replies and a temperature of 24.5 to 24.6 degrees C.
+Double-click a device for its latest values.
+
+CONNECT TO A BUS
+Choose the COM port, baud rate and framing. Use Listen on a live bus with an active master.
+Use Poll or Scan IDs only when no other master is active.
+Use Emulate or OWEN bench only on an isolated test bus with real actuators disconnected.
+
+READ MORE
+Open docs/Manual_EN.md in a text editor or visit
+https://github.com/temenator/BusLab485/blob/main/docs/Manual_EN.md
+See Passport_EN.txt for device profiles. Keep the Profiles and Examples folders alongside BusLab.exe.

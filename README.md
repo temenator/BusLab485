@@ -1,10 +1,12 @@
 # BusLab 485
 
+**[English](README_EN.md) · [Download for Windows (EN)](https://github.com/temenator/BusLab485/releases/download/v0.4.3/BusLab485-0.4.3-Windows-EN.zip) · [English user guide](docs/Manual_EN.md)**
+
 Бесплатная программа для наладки **Modbus RTU по RS-485** под Windows. Помогает увидеть обмен на линии, найти прибор с неизвестным адресом и проверить контроллер, пока датчики и частотники ещё в пути.
 
 **[Скачать BusLab 0.4.3 для Windows](https://github.com/temenator/BusLab485/releases/download/v0.4.3/BusLab485-0.4.3-Windows.zip)** · [Руководство](docs/Manual_RU.md) · [Добавить свой прибор](CONTRIBUTING.md)
 
-Windows 10/11 · .NET Framework 4.8 · Русский интерфейс · Без установки
+Windows 10/11 · .NET Framework 4.8 · Русская и английская версии · Без установки
 
 ## Попробуйте за минуту без адаптера
 
@@ -42,6 +44,8 @@ Source\test.cmd
 ```
 
 Скрипты используют компилятор C# из .NET Framework. Первый создаёт BusLab.exe, второй собирает Test.exe и запускает программные проверки без открытия COM-порта. Для запуска оставьте рядом с программой Profiles, Examples, Map.csv и файлы примеров.
+
+Для английской сборки запустите `python Source\build_en.py` на Windows с Python 3.9 или новее. Скрипт переводит временную копию исходников, запускает тесты и сохраняет ZIP в bin. Для запуска готовой программы Python не нужен.
 
 ## Обратная связь
 
