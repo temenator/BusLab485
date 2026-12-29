@@ -1,0 +1,15 @@
+*.exe
+*.pdb
+*.log
+*.zip
+/Logs/
+/Preview.png
+*.bus
+!Sensor03.bus
+*.blp
+!Ventilation_R36.blp
+*.owle
+*.dvtpe
+.vs/
+bin/
+obj/

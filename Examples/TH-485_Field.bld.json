@@ -1,0 +1,20 @@
+{
+  "format": "buslab.device/1",
+  "model": "TH-485 Field",
+  "source": "Стенд, датчик 3, запись Sensor03.bus",
+  "address": 3,
+  "delayMs": 50,
+  "points": [
+    {
+      "name": "Температура",
+      "reg": 1,
+      "words": 1,
+      "read": 3,
+      "write": 0,
+      "type": "I16",
+      "scale": 0.1,
+      "unit": "°C",
+      "comment": "RAW 246 → 24,6 °C"
+    }
+  ]
+}
